@@ -7,8 +7,8 @@ The host ports configured in `cluster.yml` must be available.
 ## Create the cluster and deploy
 
 ```sh
-kind create cluster --name todoapp-rbac --config cluster.yml
-kubectl config use-context kind-todoapp-rbac
+kind create cluster --name rbac-validation --config cluster.yml
+kubectl config use-context kind-rbac-validation
 bash bootstrap.sh
 kubectl rollout status statefulset/mysql -n mysql --timeout=300s
 kubectl rollout status deployment/todoapp -n todoapp --timeout=300s
@@ -116,5 +116,5 @@ validates RBAC and authenticated API access, not full application startup.
 Delete only the disposable cluster created for this validation:
 
 ```sh
-kind delete cluster --name todoapp-rbac
+kind delete cluster --name rbac-validation
 ```
